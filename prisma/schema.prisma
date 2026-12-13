@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Page {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  content         String   // HTML or Markdown
+  heroTitle       String?
+  heroSubtitle    String?
+  heroImage       String?
+  metaTitle       String?
+  metaDescription String?
+  metaKeywords    String?
+  isPublished     Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Room {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  description     String
+  shortDesc       String?
+  amenities       String   // JSON array as string
+  price           Float?
+  currency        String   @default("INR")
+  images          String   // JSON array of image paths
+  coverImage      String?
+  bookingUrl      String?
+  capacity        Int?
+  size            String?
+  metaTitle       String?
+  metaDescription String?
+  metaKeywords    String?
+  isFeatured      Boolean  @default(false)
+  isPublished     Boolean  @default(true)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model GalleryImage {
+  id          String   @id @default(cuid())
+  title       String?
+  alt         String?
+  imageUrl    String
+  category    String?  // e.g. "rooms", "exterior", "amenities"
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Setting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  label     String?
+  group     String?  // "contact", "seo", "general", "social"
+  updatedAt DateTime @updatedAt
+}
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
